@@ -1,65 +1,117 @@
-import Image from "next/image";
+"use client";
+
+import React from 'react';
+import { Container, Typography, Button, Box, Grid, Paper } from '@mui/material';
+import { motion } from 'framer-motion';
+import { FitnessCenter, RestaurantMenu, AutoAwesome, Mic } from '@mui/icons-material';
+import Link from 'next/link';
+
+const HeroSection = () => (
+  <Box
+    component={motion.div}
+    initial={{ opacity: 0, y: 20 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.8 }}
+    sx={{
+      textAlign: 'center',
+      py: 10,
+      background: 'linear-gradient(45deg, #6366f1 30%, #a855f7 90%)',
+      color: 'white',
+      borderRadius: { xs: 0, md: 4 },
+      mb: 6,
+      mt: { xs: -4, md: 4 },
+    }}
+  >
+    <Container maxWidth="md">
+      <Typography variant="h2" component="h1" gutterBottom fontWeight="bold">
+        Your Personal AI Fitness Coach
+      </Typography>
+      <Typography variant="h5" paragraph sx={{ opacity: 0.9, mb: 4 }}>
+        Generate personalized workout and diet plans instantly with the power of Gemini AI.
+      </Typography>
+      <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center' }}>
+        <Button
+          component={Link}
+          href="/create-plan"
+          variant="contained"
+          size="large"
+          color="secondary"
+          sx={{ py: 1.5, px: 4, fontSize: '1.1rem' }}
+        >
+          Start Now
+        </Button>
+        <Button
+          component={Link}
+          href="#features"
+          variant="outlined"
+          size="large"
+          sx={{ py: 1.5, px: 4, fontSize: '1.1rem', color: 'white', borderColor: 'white' }}
+        >
+          Learn More
+        </Button>
+      </Box>
+    </Container>
+  </Box>
+);
+
+const FeatureCard = ({ icon, title, description }: { icon: React.ReactNode, title: string, description: string }) => (
+  <Paper
+    component={motion.div}
+    whileHover={{ y: -5 }}
+    elevation={2}
+    sx={{ p: 4, height: '100%', textAlign: 'center', borderRadius: 4 }}
+  >
+    <Box sx={{ color: 'primary.main', mb: 2, display: 'flex', justifyContent: 'center' }}>
+      {icon}
+    </Box>
+    <Typography variant="h5" component="h3" gutterBottom fontWeight="bold">
+      {title}
+    </Typography>
+    <Typography color="text.secondary">
+      {description}
+    </Typography>
+  </Paper>
+);
 
 export default function Home() {
+  const features = [
+    {
+      icon: <FitnessCenter sx={{ fontSize: 50 }} />,
+      title: 'Smart Workouts',
+      description: 'Get daily exercise routines tailored to your goals, equipment, and fitness level.'
+    },
+    {
+      icon: <RestaurantMenu sx={{ fontSize: 50 }} />,
+      title: 'Nutrition Plans',
+      description: 'Personalized meal plans with calorie breakdowns and recipes matching your dietary needs.'
+    },
+    {
+      icon: <Mic sx={{ fontSize: 50 }} />,
+      title: 'Voice Coach',
+      description: 'Listen to your workout instructions and diet tips on the go with realistic AI voice.'
+    },
+    {
+      icon: <AutoAwesome sx={{ fontSize: 50 }} />,
+      title: 'AI Visuals',
+      description: 'Visualize your exercises and meals with generated images to guide you perfectly.'
+    }
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <Container maxWidth="lg" sx={{ pb: 8 }}>
+      <HeroSection />
+
+      <Typography variant="h3" component="h2" textAlign="center" fontWeight="bold" sx={{ mb: 6 }} id="features">
+        Why Choose AI Coach?
+      </Typography>
+
+      <Grid container spacing={4}>
+        {features.map((feature, index) => (
+          <Grid size={{ xs: 12, sm: 6, md: 3 }} key={index}>
+            <FeatureCard {...feature} />
+          </Grid>
+        ))}
+      </Grid>
+    </Container>
   );
 }
